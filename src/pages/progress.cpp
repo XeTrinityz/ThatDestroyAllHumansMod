@@ -58,7 +58,7 @@ namespace tdah::pages
             {
                 const auto upgrade = Find(key);
                 if (!upgrade)
-                    return {"Not available in this version", true};
+                    return {"Not in this game version. Check for an update", true};
                 if (upgrade->owned)
                     return {"You already have it", true};
                 if (upgrade->hidden)
@@ -185,7 +185,7 @@ namespace tdah::pages
                     const auto all = progress::Missions();
                     const auto mission = std::ranges::find(all, entry.key, &progress::Mission::key);
                     if (mission == all.end())
-                        return {"Not available in this version", true};
+                        return {"Not in this game version. Check for an update", true};
                     if (!mission->open)
                         return {"Finish the mission before it first", true};
                     if (!progress::Start(*mission))

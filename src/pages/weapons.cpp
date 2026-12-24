@@ -65,10 +65,10 @@ namespace tdah::pages
     void AddWeapons()
     {
         auto& page = catalog::AddPage("Weapons", "raygun");
-        auto& tab = catalog::AddTab(page, "Weapons");
+        auto& tab = catalog::AddTab(page, "General");
         catalog::Add(tab, "Ammo",
-            {SwitchToggle("weapons.ammo.unlimited", "Unlimited Ammo", "On foot and in the saucer", L"Cheat.InfiniteAmmo"),
-                HoldToggle("weapons.ammo.zap", "Endless Zap-O-Matic", "It never runs down", 0, {{Zap, "m_fDischargeRate"}}),
+            {SwitchToggle("weapons.ammo.unlimited", "Infinite Ammo", "On foot and in the saucer", L"Cheat.InfiniteAmmo"),
+                HoldToggle("weapons.ammo.zap", "Infinite Zap-O-Matic", "It never runs down", 0, {{Zap, "m_fDischargeRate"}}),
                 RefillAmmo("weapons.ammo.refill", "Refill Ammo", "Every weapon you carry on foot", false)})
             .Look("ammo", "amber");
         auto* rate = catalog::Make<Slider>("weapons.damage.rate", "Fire Rate", "Disintegrator, Ion Detonator and Probe", 50.0f, 1000.0f, 50.0f, 100.0f, "%");

@@ -8,7 +8,7 @@ The menu runs on [xtkit](https://github.com/XeTrinityz/xtkit), the kit my mods s
 
 The menu has a page for each part of the game.
 
-- Crypto: invulnerability, the shield, jetpack, run speed, jump, gravity, size and flying. Mind powers and the Holobob. Every outfit, to wear or unlock.
+- Player: invincibility, the shield, jetpack, move speed, jump, gravity, size and noclip. Mind powers and the Holobob. Every outfit, to wear or unlock.
 - Weapons: ammo, one-hit kills, fire rate and range.
 - Saucer: get in or out anywhere, repairs, speed, how high and low it goes, and its weapons.
 - Progress: every upgrade in Pox's lab and every mission, from anywhere. DNA, and shortcuts for the mission you're on.

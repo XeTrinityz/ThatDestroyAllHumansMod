@@ -43,7 +43,7 @@ namespace tdah::pages
                     if (crypto::Value(stat).value_or(0) >= crypto::Value(stat, "m_fMaxValue").value_or(0))
                         return Alert(L"Already full");
                     if (!crypto::Fill(stat))
-                        return Alert(L"Not available in this version");
+                        return Alert(L"Not in this game version. Check for an update");
                     Tell(L"Shield full");
                 });
             });
@@ -102,8 +102,8 @@ namespace tdah::pages
         // Moves Crypto along the camera with the game's own movement input, so it works on keys and sticks alike.
         Toggle* Fly()
         {
-            auto* row = catalog::Make<Toggle>("crypto.movement.fly", "Fly", "Where you look, through walls");
-            auto* speed = catalog::Make<Slider>("crypto.movement.flyspeed", "Fly Speed", "Metres a second", 5.0f, 100.0f, 5.0f, 25.0f, " m/s");
+            auto* row = catalog::Make<Toggle>("crypto.movement.fly", "Noclip", "Where you look, through walls");
+            auto* speed = catalog::Make<Slider>("crypto.movement.flyspeed", "Noclip Speed", "Metres a second", 5.0f, 100.0f, 5.0f, 25.0f, " m/s");
             row->options.push_back(speed);
             row->saved = false;
             Lock(*row);
@@ -292,12 +292,12 @@ namespace tdah::pages
 
     void AddCrypto()
     {
-        auto& page = catalog::AddPage("Crypto", "alien");
+        auto& page = catalog::AddPage("Player", "alien");
         auto& tab = catalog::AddTab(page, "Survival");
         catalog::Add(tab, "Survival",
-            {SwitchToggle("crypto.survival.god", "Invulnerable", "You and your saucer take no damage", L"Cheat.Invulnerability"),
+            {SwitchToggle("crypto.survival.god", "Invincibility", "You and your saucer take no damage", L"Cheat.Invulnerability"),
                 SwitchToggle("crypto.survival.immortal", "Can't Die", "Shields drop, but you never go down", L"Cheat.Immortality"),
-                SwitchToggle("crypto.survival.unseen", "Ignored by Humans", "Nobody notices you or your saucer", L"Cheat.Invisibility")})
+                SwitchToggle("crypto.survival.unseen", "Ignored by Enemies", "Nobody notices you or your saucer", L"Cheat.Invisibility")})
             .Look("shield", "rose");
         catalog::Add(tab, "Shield",
             {RefillShield(), ShieldSlider("crypto.survival.shieldrate", "Shield Recharge", "How fast it fills up again", "m_fRegenrationRate", 0, 1000, 50),
@@ -306,7 +306,7 @@ namespace tdah::pages
 
         auto& moves = catalog::AddTab(page, "Movement");
         catalog::Add(moves, "Jetpack",
-            {HoldToggle("crypto.movement.fuel", "Unlimited Jetpack", "Fly, hover and dash without fuel", 0,
+            {HoldToggle("crypto.movement.fuel", "Infinite Jetpack", "Fly, hover and dash without fuel", 0,
                  {{Jetpack, "m_fFuelConsumption"}, {Jetpack, "m_fHoverFuelConsumption"}, {"BFGDataAsset_DashParams", "m_fFuelConsumption"},
                      {"BFGActorComponent_JetpackPilot", "m_fSuprakineticAntigravThrustEnhancerFuelConsumption"},
                      {"BFGActorComponent_JetpackPilot", "m_fSuperchargedSuprakineticsFuelConsumption"}}),
@@ -319,7 +319,7 @@ namespace tdah::pages
                         {Jetpack, "m_fCruiseUpAcceleration"}})})
             .Look("jetpack", "amber");
         catalog::Add(moves, "On Foot",
-            {ScaleSlider("crypto.movement.walk", "Run Speed", "On the ground", 50, 400, 10, {{Walking, "MaxWalkSpeed"}, {Walking, "MaxAcceleration"}}),
+            {ScaleSlider("crypto.movement.walk", "Move Speed", "On the ground", 50, 400, 10, {{Walking, "MaxWalkSpeed"}, {Walking, "MaxAcceleration"}}),
                 ScaleSlider("crypto.movement.skate", "Skate Speed", "Gliding along with your antigrav boots", 50, 400, 10,
                     {{Jetpack, "m_fSkateStartForwardSpeed"}, {Jetpack, "m_fSkateMaxForwardSpeed"}, {Jetpack, "m_fSkateForwardAcceleration"}}),
                 JumpHeight(),
@@ -328,7 +328,7 @@ namespace tdah::pages
 
         auto& mind = catalog::AddTab(page, "Mind Powers");
         catalog::Add(mind, "Holobob",
-            {HoldToggle("crypto.mind.holobob", "Endless Holobob", "Stay in disguise without reading minds", 0,
+            {HoldToggle("crypto.mind.holobob", "Infinite Holobob", "Stay in disguise without reading minds", 0,
                  {{Holobob, "m_fConcentrationDrainPerSecond"}, {Holobob, "m_fConcentrationDrainPerSecond_SuppressionAura"},
                      {Holobob, "m_fConcentrationDrainPerSecond_Disrupted"}}),
                 ScaleSlider("crypto.mind.holobobtime", "Holobob Time", "How long a disguise lasts", 50, 1000, 50, {{Holobob, "m_fMaxConcentration"}})})

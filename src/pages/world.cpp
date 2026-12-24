@@ -68,7 +68,7 @@ namespace tdah::pages
             auto* row = JobButton("world.alert.calm", "Call Off the Search", "Back to no alert at all", [] {
                 PostJob([] {
                     if (!Alerts())
-                        return Alert(L"Not available in this version");
+                        return Alert(L"Not in this game version. Check for an update");
                     if (game::Return<int32_t>(Alerts(), "GetCurrentResponseLevelIndex").value_or(0) == 0 &&
                         game::Return<bool>(Alerts(), "IsUndetected").value_or(false))
                         return Alert(L"Nobody is after you");
@@ -126,7 +126,7 @@ namespace tdah::pages
 
         Button* KillNearby()
         {
-            auto* range = catalog::Make<Slider>("world.people.killrange", "Range", "How far around you", 10.0f, 200.0f, 10.0f, 50.0f, "m");
+            auto* range = catalog::Make<Slider>("world.people.killrange", "Range", "How far around you", 10.0f, 200.0f, 10.0f, 50.0f, " m");
             auto* who = catalog::Make<Choice>("world.people.killwho", "Who", "Who gets it", std::vector<std::string>{"Enemies", "All Humans", "Everything"});
             auto* row = JobButton("world.people.kill", "Destroy Nearby", "Enemies, or all humans", [range, who] {
                 PostJob([range, who] {
@@ -212,7 +212,7 @@ namespace tdah::pages
     void AddWorld()
     {
         auto& page = catalog::AddPage("World", "globe");
-        auto& tab = catalog::AddTab(page, "World");
+        auto& tab = catalog::AddTab(page, "General");
         catalog::Add(tab, "Alert", {AlertLevel(), NoReinforcements(), CallOff()}).Look("bell", "rose");
         catalog::Add(tab, "Time", {GameSpeed(), OthersSpeed()}).Look("clock", "blue");
         catalog::Add(tab, "Population", {KillNearby()}).Look("users", "emerald");

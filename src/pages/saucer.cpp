@@ -16,7 +16,7 @@ namespace tdah::pages
                     const auto cheats = crypto::Cheats();
                     const bool inside = crypto::InSaucer();
                     if (!cheats || !game::Call(cheats, "ToggleSaucer"))
-                        return Alert(L"Not available in this version");
+                        return Alert(L"Not in this game version. Check for an update");
                     Tell(inside ? L"Beaming down" : L"Beaming up");
                 });
             });
@@ -67,7 +67,7 @@ namespace tdah::pages
     void AddSaucer()
     {
         auto& page = catalog::AddPage("Saucer", "saucer");
-        auto& tab = catalog::AddTab(page, "Saucer");
+        auto& tab = catalog::AddTab(page, "General");
         catalog::Add(tab, "Ship", {Board(), RepairShield(), SelfRepair()}).Look("saucer", "teal");
         catalog::Add(tab, "Flight",
             {ScaleSlider("saucer.flight.speed", "Speed", "Every way but up", 50, 500, 10, {{Flying, "m_fLateralMaxSpeed"}, {Flying, "m_fLateralMaxAcceleration"}}),
@@ -76,7 +76,7 @@ namespace tdah::pages
                 ScaleSlider("saucer.flight.floor", "Lowest Point", "How close to the ground you can get", 20, 100, 5, {{Flying, "m_fMinHeight"}})})
             .Look("gauge", "cyan");
         catalog::Add(tab, "Weapons",
-            {HoldToggle("saucer.weapons.deathray", "Endless Death Ray", "It never overheats", 0, {{"BFGWeapon_UFO_DeathRay", "m_fDischargeRate"}}),
+            {HoldToggle("saucer.weapons.deathray", "Infinite Death Ray", "It never overheats", 0, {{"BFGWeapon_UFO_DeathRay", "m_fDischargeRate"}}),
                 RefillAmmo("saucer.weapons.refill", "Refill Saucer Ammo", "Sonic Boom and Quantum Deconstructor", true)})
             .Look("flame", "rose");
     }

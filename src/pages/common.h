@@ -135,7 +135,7 @@ namespace tdah::pages
     {
         return [missing]() -> std::string {
             if (missing && *missing)
-                return "Not available in this version";
+                return "Not in this game version. Check for an update";
             if (!gamethread::Running())
                 return NoHook;
             return game::HasSave() ? "" : "Land in an area first";

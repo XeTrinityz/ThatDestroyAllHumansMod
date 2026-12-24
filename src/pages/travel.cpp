@@ -178,7 +178,7 @@ namespace tdah::pages
                 return entry.category == SpotCategory ? std::vector<Feature*>{rename} : std::vector<Feature*>{};
             };
             browser->wait = NeedsGame();
-            catalog::AddBrowser(page, "Nearby", browser);
+            catalog::AddBrowser(page, "Teleport", browser);
             browser->runSecond->block = Also(browser->runSecond->block, [browser]() -> std::string {
                 const auto entry = browser->SelectedEntry();
                 return entry && entry->category != SpotCategory ? "Not one of your spots" : "";
