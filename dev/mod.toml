@@ -1,0 +1,18 @@
+# What xtkit's dev/pack.py puts in the release zip.
+name = "That Destroy All Humans! Mod"
+folder = "DH/Binaries/Win64"
+exe = "DH-Win64-Shipping.exe"
+install = '''
+That Destroy All Humans! Mod {version} for Destroy All Humans! (2020, Steam)
+
+1. Copy the DH folder from this zip into your Destroy All Humans! folder and let it merge.
+   You end up with winmm.dll next to DH-Win64-Shipping.exe in DH\Binaries\Win64,
+   and plugins\ThatDestroyAllHumansMod.asi beside it.
+   If another mod already gave you an ASI loader, keep yours and copy only the plugins folder.
+2. Start the game. Press F1 to open the menu, or press both sticks in on a controller.
+
+Settings, logs and save backups are kept in plugins\ThatDestroyAllHumansMod.
+To remove the mod, delete plugins\ThatDestroyAllHumansMod.asi and the plugins\ThatDestroyAllHumansMod folder.
+Copy your backups out of plugins\ThatDestroyAllHumansMod\saves first if you want to keep them.
+Delete winmm.dll too, unless another mod uses it.
+'''
